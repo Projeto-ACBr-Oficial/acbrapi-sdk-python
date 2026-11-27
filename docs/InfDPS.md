@@ -18,6 +18,8 @@ Nome | Tipo | Descrição | Comentários
 **subst** | [**Substituicao**](Substituicao.md) |  | [opcional] 
 **prest** | [**InfoPrestador**](InfoPrestador.md) |  | 
 **toma** | [**InfoTomador**](InfoTomador.md) |  | [opcional] 
+**ind_dest** | **int** | A respeito do Destinatário dos serviços.  *Disponível a partir da NT 009 (leiaute 009.1.01).* | [opcional] 
+**dest** | [**RTCInfoDest**](RTCInfoDest.md) |  | [opcional] 
 **interm** | [**InfoIntermediario**](InfoIntermediario.md) |  | [opcional] 
 **serv** | [**Serv**](Serv.md) |  | 
 **valores** | [**InfoValores**](InfoValores.md) |  | 

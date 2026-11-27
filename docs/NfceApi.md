@@ -24,6 +24,7 @@ Método | Endpoint | Descrição
 [**consultar_lote_nfce**](NfceApi.md#consultar_lote_nfce) | **GET** /nfce/lotes/{id} | Consultar lote de NFC-e
 [**consultar_nfce**](NfceApi.md#consultar_nfce) | **GET** /nfce/{id} | Consultar NFC-e
 [**consultar_status_sefaz_nfce**](NfceApi.md#consultar_status_sefaz_nfce) | **GET** /nfce/sefaz/status | Consulta do Status do Serviço na SEFAZ Autorizadora
+[**criar_evento_nfce**](NfceApi.md#criar_evento_nfce) | **POST** /nfce/{id}/eventos | Registrar evento da NFC-e
 [**emitir_lote_nfce**](NfceApi.md#emitir_lote_nfce) | **POST** /nfce/lotes | Emitir lote de NFC-e
 [**emitir_nfce**](NfceApi.md#emitir_nfce) | **POST** /nfce | Emitir NFC-e
 [**enviar_email_nfce**](NfceApi.md#enviar_email_nfce) | **POST** /nfce/{id}/email | Enviar e-mail
@@ -1518,6 +1519,81 @@ Nome | Tipo | Descrição  | Comentários
 
 [[Voltar ao topo]](#) [[Voltar à listagem da API]](../README.md#documentation-for-api-endpoints) [[Voltar à lista de DTOs]](../README.md#documentation-for-models) [[Voltar ao README]](../README.md)
 
+# **criar_evento_nfce**
+> DfeEvento criar_evento_nfce(id, body)
+
+Registrar evento da NFC-e
+
+Registra na SEFAZ um evento vinculado à NFC-e, a partir do código do evento (`tipo_evento`) e do grupo de dados correspondente a ele. O corpo é o mesmo da rota `POST /nfe/{id}/eventos`.    Os campos de controle do evento (`nSeqEvento`, `dhEvento`, órgão e autor, versão, descrição e protocolos) são preenchidos pela API.    **Eventos disponíveis para a NFC-e**:    | Código | Evento | Grupo |  |--------|--------|-------|  | `110001` | Cancelamento de Evento (da vinculação de pagamento) | `cancelamento_evento` |  | `110300` | Vinculação de Pagamento | `vinculacao_pagamento` |  | `110750` | Conciliação Financeira (ECONF) | `conciliacao_financeira` |  | `110751` | Cancelamento da Conciliação Financeira | `cancelamento_evento` |    Os eventos de cancelamento referenciam o evento original pelo ID gerado pela API (`cancelamento_evento.evento_id`).    Para cancelar a NFC-e, continue usando a rota `POST /nfce/{id}/cancelamento`.    Após o registro, o evento pode ser consultado em `GET /nfce/eventos/{id}`, e seu XML e PDF baixados em `GET /nfce/eventos/{id}/xml` e `GET /nfce/eventos/{id}/pdf`.    **Informações adicionais**:  - Consumo: 1 unidade por requisição.
+
+### Exemplo
+
+* Autenticação OAuth (oauth2):
+```python
+from __future__ import print_function
+import time
+import acbrapi_sdk
+from acbrapi_sdk.rest import ApiException
+from pprint import pprint
+# Definir o host e opcional; o padrao e https://prod.acbr.api.br
+# Veja configuration.py para a lista de parametros de configuracao suportados.
+configuration = acbrapi_sdk.Configuration(
+    host = "https://prod.acbr.api.br"
+)
+
+# O cliente deve configurar os parametros de autenticacao e autorizacao
+# de acordo com a politica de seguranca do servidor da API.
+# Abaixo ha exemplos para cada metodo de autenticacao; use o que
+# atende ao seu caso de uso.
+
+# Configura o token de acesso OAuth2 para autorizacao: oauth2
+configuration = acbrapi_sdk.Configuration(
+    host = "https://prod.acbr.api.br"
+)
+configuration.access_token = 'YOUR_ACCESS_TOKEN'
+
+# Abre um contexto com uma instancia do cliente da API
+with acbrapi_sdk.ApiClient(configuration) as api_client:
+    # Cria uma instancia da classe da API
+    api_instance = acbrapi_sdk.NfceApi(api_client)
+    id = 'id_example' # str | ID único da NFC-e gerado pela API.
+body = acbrapi_sdk.NfePedidoEvento() # NfePedidoEvento | Contém o código e os dados do evento.
+
+    try:
+        # Registrar evento da NFC-e
+        api_response = api_instance.criar_evento_nfce(id, body)
+        pprint(api_response)
+    except ApiException as e:
+        print("Excecao ao chamar NfceApi->criar_evento_nfce: %s\n" % e)
+```
+
+### Parâmetros
+
+Nome | Tipo | Descrição  | Comentários
+------------- | ------------- | ------------- | -------------
+ **id** | **str**| ID único da NFC-e gerado pela API. | 
+ **body** | [**NfePedidoEvento**](NfePedidoEvento.md)| Contém o código e os dados do evento. | 
+
+### Tipo do retorno
+
+[**DfeEvento**](DfeEvento.md)
+
+### Autorização
+
+[oauth2](../README.md#oauth2)
+
+### Headers HTTP da requisição
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### Respostas HTTP
+| Código | Descrição | Headers da resposta |
+|-------------|-------------|------------------|
+**200** | Successful response |  -  |
+
+[[Voltar ao topo]](#) [[Voltar à listagem da API]](../README.md#documentation-for-api-endpoints) [[Voltar à lista de DTOs]](../README.md#documentation-for-models) [[Voltar ao README]](../README.md)
+
 # **emitir_lote_nfce**
 > DfeLote emitir_lote_nfce(body)
 
@@ -1758,7 +1834,7 @@ Nome | Tipo | Descrição  | Comentários
 
 Inutilizar uma sequência de numeração de NFC-e
 
-**Informações adicionais**:  - Consumo: 1 unidade por requisição.
+**Atenção**: conforme a NT 2023.002 v1.02 (Ajustes SINIEF 38/2026 e 40/2026),  o serviço de inutilização de NF-e e NFC-e foi desativado pela SEFAZ nos estados  do **Acre (AC)**, **Bahia (BA)** e **São Paulo (SP)** a partir de 11/11/2026.  Para emitentes dessas UFs o pedido continua sendo enviado (a SEFAZ deve rejeitar com  998 - Serviço Desativado) e a resposta traz um aviso no campo `mensagem`.  Nessas UFs, números não utilizados não precisam ser inutilizados.    **Informações adicionais**:  - Consumo: 1 unidade por requisição.
 
 ### Exemplo
 

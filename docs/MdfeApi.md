@@ -22,6 +22,7 @@ Método | Endpoint | Descrição
 [**consultar_mdfe**](MdfeApi.md#consultar_mdfe) | **GET** /mdfe/{id} | Consultar manifesto
 [**consultar_mdfe_nao_encerrados**](MdfeApi.md#consultar_mdfe_nao_encerrados) | **GET** /mdfe/nao-encerrados | Consulta MDF-e não encerrados
 [**consultar_status_sefaz_mdfe**](MdfeApi.md#consultar_status_sefaz_mdfe) | **GET** /mdfe/sefaz/status | Consulta do Status do Serviço na SEFAZ Autorizadora
+[**criar_evento_mdfe**](MdfeApi.md#criar_evento_mdfe) | **POST** /mdfe/{id}/eventos | Registrar evento do MDF-e
 [**emitir_lote_mdfe**](MdfeApi.md#emitir_lote_mdfe) | **POST** /mdfe/lotes | Emitir lote de MDF-e
 [**emitir_mdfe**](MdfeApi.md#emitir_mdfe) | **POST** /mdfe | Emitir MDF-e
 [**encerrar_mdfe**](MdfeApi.md#encerrar_mdfe) | **POST** /mdfe/{id}/encerramento | Encerrar um MDF-e autorizado
@@ -1327,6 +1328,81 @@ Nome | Tipo | Descrição  | Comentários
 ### Headers HTTP da requisição
 
  - **Content-Type**: Não definido
+ - **Accept**: application/json
+
+### Respostas HTTP
+| Código | Descrição | Headers da resposta |
+|-------------|-------------|------------------|
+**200** | Successful response |  -  |
+
+[[Voltar ao topo]](#) [[Voltar à listagem da API]](../README.md#documentation-for-api-endpoints) [[Voltar à lista de DTOs]](../README.md#documentation-for-models) [[Voltar ao README]](../README.md)
+
+# **criar_evento_mdfe**
+> DfeEvento criar_evento_mdfe(id, body)
+
+Registrar evento do MDF-e
+
+Registra na SEFAZ um evento vinculado ao MDF-e, a partir do código do evento (`tipo_evento`) e do grupo de dados correspondente a ele.    Os campos de controle do evento (`nSeqEvento`, `dhEvento`, descrição e protocolo de autorização) são preenchidos pela API.    **Eventos disponíveis**:    | Código | Evento | Grupo |  |--------|--------|-------|  | `110116` | Pagamento da Operação de Transporte | `pagamento_operacao` |  | `110118` | Alteração do Pagamento do Serviço | `alteracao_pagamento` |    Os dois eventos são do emitente e valem só para o MDF-e do modal rodoviário (rejeições 722 e 749 da SEFAZ).    O pagamento da operação (`110116`) é usado pelo emitente que contratou o TAC para informar o pagamento ao final do período, conforme as viagens realizadas. Exige que o proprietário do veículo de tração do MDF-e seja TAC Agregado (`tpProp` = 0, rejeição 723) e só pode ser registrado **uma vez** por MDF-e. A alteração do pagamento (`110118`) pode ser registrada até 99 vezes.    Os pagamentos seguem o formato do grupo `infPag` da emissão do MDF-e rodoviário, sem o campo `indAltoDesemp`.    Para cancelar, encerrar ou incluir condutor ou DF-e, continue usando as rotas próprias desses eventos.    Após o registro, o evento pode ser consultado em `GET /mdfe/eventos/{id}`, e seu XML baixado em `GET /mdfe/eventos/{id}/xml`.    **Informações adicionais**:  - Consumo: 1 unidade por requisição.
+
+### Exemplo
+
+* Autenticação OAuth (oauth2):
+```python
+from __future__ import print_function
+import time
+import acbrapi_sdk
+from acbrapi_sdk.rest import ApiException
+from pprint import pprint
+# Definir o host e opcional; o padrao e https://prod.acbr.api.br
+# Veja configuration.py para a lista de parametros de configuracao suportados.
+configuration = acbrapi_sdk.Configuration(
+    host = "https://prod.acbr.api.br"
+)
+
+# O cliente deve configurar os parametros de autenticacao e autorizacao
+# de acordo com a politica de seguranca do servidor da API.
+# Abaixo ha exemplos para cada metodo de autenticacao; use o que
+# atende ao seu caso de uso.
+
+# Configura o token de acesso OAuth2 para autorizacao: oauth2
+configuration = acbrapi_sdk.Configuration(
+    host = "https://prod.acbr.api.br"
+)
+configuration.access_token = 'YOUR_ACCESS_TOKEN'
+
+# Abre um contexto com uma instancia do cliente da API
+with acbrapi_sdk.ApiClient(configuration) as api_client:
+    # Cria uma instancia da classe da API
+    api_instance = acbrapi_sdk.MdfeApi(api_client)
+    id = 'id_example' # str | ID único do MDF-e gerado pela API.
+body = acbrapi_sdk.MdfePedidoEvento() # MdfePedidoEvento | Contém o código e os dados do evento.
+
+    try:
+        # Registrar evento do MDF-e
+        api_response = api_instance.criar_evento_mdfe(id, body)
+        pprint(api_response)
+    except ApiException as e:
+        print("Excecao ao chamar MdfeApi->criar_evento_mdfe: %s\n" % e)
+```
+
+### Parâmetros
+
+Nome | Tipo | Descrição  | Comentários
+------------- | ------------- | ------------- | -------------
+ **id** | **str**| ID único do MDF-e gerado pela API. | 
+ **body** | [**MdfePedidoEvento**](MdfePedidoEvento.md)| Contém o código e os dados do evento. | 
+
+### Tipo do retorno
+
+[**DfeEvento**](DfeEvento.md)
+
+### Autorização
+
+[oauth2](../README.md#oauth2)
+
+### Headers HTTP da requisição
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### Respostas HTTP

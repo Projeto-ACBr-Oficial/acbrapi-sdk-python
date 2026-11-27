@@ -20,7 +20,7 @@ Nome | Tipo | Descrição | Comentários
 **motivo_status** | **str** | Descrição literal do status do registro do Evento. | [opcional] 
 **numero_protocolo** | **str** | Número do Protocolo de registro do Evento. | [opcional] 
 **codigo_mensagem** | **int** | Código da Mensagem. | [opcional] 
-**mensagem** | **str** | Mensagem da SEFAZ para o emissor. | [opcional] 
+**mensagem** | **str** | Mensagem da SEFAZ para o emissor ou, na inutilização, aviso da API (ex.: serviço  de inutilização desativado pela SEFAZ na UF do emitente). | [opcional] 
 **tipo_evento** | **str** |  | [opcional] 
 
 [[Voltar à lista de DTOs]](../README.md#documentation-for-models) [[Voltar à listagem da API]](../README.md#documentation-for-api-endpoints) [[Voltar ao README]](../README.md)

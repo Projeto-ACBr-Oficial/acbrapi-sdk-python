@@ -21,6 +21,7 @@ Método | Endpoint | Descrição
 [**consultar_evento_cte**](CteApi.md#consultar_evento_cte) | **GET** /cte/eventos/{id} | Consultar evento
 [**consultar_status_sefaz_cte**](CteApi.md#consultar_status_sefaz_cte) | **GET** /cte/sefaz/status | Consulta do Status do Serviço na SEFAZ Autorizadora
 [**criar_carta_correcao_cte**](CteApi.md#criar_carta_correcao_cte) | **POST** /cte/{id}/carta-correcao | Solicitar correção do CT-e
+[**criar_evento_cte**](CteApi.md#criar_evento_cte) | **POST** /cte/{id}/eventos | Registrar evento do CT-e
 [**emitir_cte**](CteApi.md#emitir_cte) | **POST** /cte | Emitir CT-e
 [**emitir_cte_simp**](CteApi.md#emitir_cte_simp) | **POST** /cte/simp | Emitir CT-e Simplificado
 [**listar_cte**](CteApi.md#listar_cte) | **GET** /cte | Listar CT-e
@@ -1245,6 +1246,81 @@ Nome | Tipo | Descrição  | Comentários
 ### Tipo do retorno
 
 [**CteCartaCorrecao**](CteCartaCorrecao.md)
+
+### Autorização
+
+[oauth2](../README.md#oauth2)
+
+### Headers HTTP da requisição
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### Respostas HTTP
+| Código | Descrição | Headers da resposta |
+|-------------|-------------|------------------|
+**200** | Successful response |  -  |
+
+[[Voltar ao topo]](#) [[Voltar à listagem da API]](../README.md#documentation-for-api-endpoints) [[Voltar à lista de DTOs]](../README.md#documentation-for-models) [[Voltar ao README]](../README.md)
+
+# **criar_evento_cte**
+> DfeEvento criar_evento_cte(id, body)
+
+Registrar evento do CT-e
+
+Registra na SEFAZ um evento do emitente vinculado ao CT-e, a partir do código do evento (`tipo_evento`) e do grupo de dados correspondente a ele.    Os campos de controle do evento (`nSeqEvento`, `dhEvento`, órgão, versão, descrição e protocolos) são preenchidos pela API.    **Eventos disponíveis**:    | Código | Evento | Grupo |  |--------|--------|-------|  | `110160` | Registro Multimodal | `registro_multimodal` |  | `110180` | Comprovante de Entrega do CT-e | `comprovante_entrega` |  | `110181` | Cancelamento do Comprovante de Entrega do CT-e | `cancelamento_evento` |  | `110190` | Insucesso na Entrega do CT-e | `insucesso_entrega` |  | `110191` | Cancelamento do Insucesso de Entrega do CT-e | `cancelamento_evento` |    Os eventos de cancelamento (`110181` e `110191`) referenciam o evento original pelo ID gerado pela API (`cancelamento_evento.evento_id`).    Para cancelar o CT-e ou emitir a carta de correção, continue usando as rotas `POST /cte/{id}/cancelamento` e `POST /cte/{id}/carta-correcao`.    Após o registro, o XML e o PDF do evento podem ser baixados em `GET /cte/eventos/{id}/xml` e `GET /cte/eventos/{id}/pdf`.    **Informações adicionais**:  - Consumo: 1 unidade por requisição.
+
+### Exemplo
+
+* Autenticação OAuth (oauth2):
+```python
+from __future__ import print_function
+import time
+import acbrapi_sdk
+from acbrapi_sdk.rest import ApiException
+from pprint import pprint
+# Definir o host e opcional; o padrao e https://prod.acbr.api.br
+# Veja configuration.py para a lista de parametros de configuracao suportados.
+configuration = acbrapi_sdk.Configuration(
+    host = "https://prod.acbr.api.br"
+)
+
+# O cliente deve configurar os parametros de autenticacao e autorizacao
+# de acordo com a politica de seguranca do servidor da API.
+# Abaixo ha exemplos para cada metodo de autenticacao; use o que
+# atende ao seu caso de uso.
+
+# Configura o token de acesso OAuth2 para autorizacao: oauth2
+configuration = acbrapi_sdk.Configuration(
+    host = "https://prod.acbr.api.br"
+)
+configuration.access_token = 'YOUR_ACCESS_TOKEN'
+
+# Abre um contexto com uma instancia do cliente da API
+with acbrapi_sdk.ApiClient(configuration) as api_client:
+    # Cria uma instancia da classe da API
+    api_instance = acbrapi_sdk.CteApi(api_client)
+    id = 'id_example' # str | ID único do CT-e gerado pela API.
+body = acbrapi_sdk.CtePedidoEvento() # CtePedidoEvento | Contém o código e os dados do evento.
+
+    try:
+        # Registrar evento do CT-e
+        api_response = api_instance.criar_evento_cte(id, body)
+        pprint(api_response)
+    except ApiException as e:
+        print("Excecao ao chamar CteApi->criar_evento_cte: %s\n" % e)
+```
+
+### Parâmetros
+
+Nome | Tipo | Descrição  | Comentários
+------------- | ------------- | ------------- | -------------
+ **id** | **str**| ID único do CT-e gerado pela API. | 
+ **body** | [**CtePedidoEvento**](CtePedidoEvento.md)| Contém o código e os dados do evento. | 
+
+### Tipo do retorno
+
+[**DfeEvento**](DfeEvento.md)
 
 ### Autorização
 

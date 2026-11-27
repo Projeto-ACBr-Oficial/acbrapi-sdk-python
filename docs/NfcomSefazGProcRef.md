@@ -18,6 +18,7 @@ Nome | Tipo | Descrição | Comentários
 **v_pis** | **float** | Valor do PIS. | [opcional] 
 **v_cofins** | **float** | Valor do COFINS. | [opcional] 
 **v_fcp** | **float** | Valor do Fundo de Combate à Pobreza (FCP). | [opcional] 
+**g_ibscbs** | [**NfcomSefazGIBSCBS**](NfcomSefazGIBSCBS.md) |  | [opcional] 
 **g_proc** | [**list[NfcomSefazGProc]**](NfcomSefazGProc.md) |  | 
 
 [[Voltar à lista de DTOs]](../README.md#documentation-for-models) [[Voltar à listagem da API]](../README.md#documentation-for-api-endpoints) [[Voltar ao README]](../README.md)

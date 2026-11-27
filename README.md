@@ -126,6 +126,7 @@ Classe | Método | Requisição HTTP | Descrição
 *CteApi* | [**consultar_evento_cte**](docs/CteApi.md#consultar_evento_cte) | **GET** /cte/eventos/{id} | Consultar evento
 *CteApi* | [**consultar_status_sefaz_cte**](docs/CteApi.md#consultar_status_sefaz_cte) | **GET** /cte/sefaz/status | Consulta do Status do Serviço na SEFAZ Autorizadora
 *CteApi* | [**criar_carta_correcao_cte**](docs/CteApi.md#criar_carta_correcao_cte) | **POST** /cte/{id}/carta-correcao | Solicitar correção do CT-e
+*CteApi* | [**criar_evento_cte**](docs/CteApi.md#criar_evento_cte) | **POST** /cte/{id}/eventos | Registrar evento do CT-e
 *CteApi* | [**emitir_cte**](docs/CteApi.md#emitir_cte) | **POST** /cte | Emitir CT-e
 *CteApi* | [**emitir_cte_simp**](docs/CteApi.md#emitir_cte_simp) | **POST** /cte/simp | Emitir CT-e Simplificado
 *CteApi* | [**listar_cte**](docs/CteApi.md#listar_cte) | **GET** /cte | Listar CT-e
@@ -147,6 +148,7 @@ Classe | Método | Requisição HTTP | Descrição
 *CteOsApi* | [**consultar_evento_cte_os**](docs/CteOsApi.md#consultar_evento_cte_os) | **GET** /cteos/eventos/{id} | Consultar evento
 *CteOsApi* | [**consultar_status_sefaz_cte_os**](docs/CteOsApi.md#consultar_status_sefaz_cte_os) | **GET** /cteos/sefaz/status | Consulta do Status do Serviço na SEFAZ Autorizadora
 *CteOsApi* | [**criar_carta_correcao_cte_os**](docs/CteOsApi.md#criar_carta_correcao_cte_os) | **POST** /cteos/{id}/carta-correcao | Solicitar correção do CT-e OS
+*CteOsApi* | [**criar_evento_cte_os**](docs/CteOsApi.md#criar_evento_cte_os) | **POST** /cteos/{id}/eventos | Registrar evento do CT-e OS
 *CteOsApi* | [**emitir_cte_os**](docs/CteOsApi.md#emitir_cte_os) | **POST** /cteos | Emitir CT-e OS
 *CteOsApi* | [**listar_cte_os**](docs/CteOsApi.md#listar_cte_os) | **GET** /cteos | Listar CT-e OS
 *CteOsApi* | [**sincronizar_cte_os**](docs/CteOsApi.md#sincronizar_cte_os) | **POST** /cteos/{id}/sincronizar | Sincroniza dados no CT-e OS a partir da SEFAZ
@@ -227,6 +229,7 @@ Classe | Método | Requisição HTTP | Descrição
 *MdfeApi* | [**consultar_mdfe**](docs/MdfeApi.md#consultar_mdfe) | **GET** /mdfe/{id} | Consultar manifesto
 *MdfeApi* | [**consultar_mdfe_nao_encerrados**](docs/MdfeApi.md#consultar_mdfe_nao_encerrados) | **GET** /mdfe/nao-encerrados | Consulta MDF-e não encerrados
 *MdfeApi* | [**consultar_status_sefaz_mdfe**](docs/MdfeApi.md#consultar_status_sefaz_mdfe) | **GET** /mdfe/sefaz/status | Consulta do Status do Serviço na SEFAZ Autorizadora
+*MdfeApi* | [**criar_evento_mdfe**](docs/MdfeApi.md#criar_evento_mdfe) | **POST** /mdfe/{id}/eventos | Registrar evento do MDF-e
 *MdfeApi* | [**emitir_lote_mdfe**](docs/MdfeApi.md#emitir_lote_mdfe) | **POST** /mdfe/lotes | Emitir lote de MDF-e
 *MdfeApi* | [**emitir_mdfe**](docs/MdfeApi.md#emitir_mdfe) | **POST** /mdfe | Emitir MDF-e
 *MdfeApi* | [**encerrar_mdfe**](docs/MdfeApi.md#encerrar_mdfe) | **POST** /mdfe/{id}/encerramento | Encerrar um MDF-e autorizado
@@ -255,6 +258,7 @@ Classe | Método | Requisição HTTP | Descrição
 *NfceApi* | [**consultar_lote_nfce**](docs/NfceApi.md#consultar_lote_nfce) | **GET** /nfce/lotes/{id} | Consultar lote de NFC-e
 *NfceApi* | [**consultar_nfce**](docs/NfceApi.md#consultar_nfce) | **GET** /nfce/{id} | Consultar NFC-e
 *NfceApi* | [**consultar_status_sefaz_nfce**](docs/NfceApi.md#consultar_status_sefaz_nfce) | **GET** /nfce/sefaz/status | Consulta do Status do Serviço na SEFAZ Autorizadora
+*NfceApi* | [**criar_evento_nfce**](docs/NfceApi.md#criar_evento_nfce) | **POST** /nfce/{id}/eventos | Registrar evento da NFC-e
 *NfceApi* | [**emitir_lote_nfce**](docs/NfceApi.md#emitir_lote_nfce) | **POST** /nfce/lotes | Emitir lote de NFC-e
 *NfceApi* | [**emitir_nfce**](docs/NfceApi.md#emitir_nfce) | **POST** /nfce | Emitir NFC-e
 *NfceApi* | [**enviar_email_nfce**](docs/NfceApi.md#enviar_email_nfce) | **POST** /nfce/{id}/email | Enviar e-mail
@@ -265,14 +269,18 @@ Classe | Método | Requisição HTTP | Descrição
 *NfceApi* | [**sincronizar_nfce**](docs/NfceApi.md#sincronizar_nfce) | **POST** /nfce/{id}/sincronizar | Sincroniza dados na NFC-e a partir da SEFAZ
 *NfcomApi* | [**baixar_pdf_nfcom**](docs/NfcomApi.md#baixar_pdf_nfcom) | **GET** /nfcom/{id}/pdf | Baixar PDF do DANFE-COM
 *NfcomApi* | [**baixar_xml_cancelamento_nfcom**](docs/NfcomApi.md#baixar_xml_cancelamento_nfcom) | **GET** /nfcom/{id}/cancelamento/xml | Baixar XML do cancelamento
+*NfcomApi* | [**baixar_xml_evento_nfcom**](docs/NfcomApi.md#baixar_xml_evento_nfcom) | **GET** /nfcom/eventos/{id}/xml | Baixar XML do evento
 *NfcomApi* | [**baixar_xml_nfcom**](docs/NfcomApi.md#baixar_xml_nfcom) | **GET** /nfcom/{id}/xml | Baixar XML da NFCom processada
 *NfcomApi* | [**baixar_xml_nfcom_nota**](docs/NfcomApi.md#baixar_xml_nfcom_nota) | **GET** /nfcom/{id}/xml/nota | Baixar XML da NFCom
 *NfcomApi* | [**baixar_xml_nfcom_protocolo**](docs/NfcomApi.md#baixar_xml_nfcom_protocolo) | **GET** /nfcom/{id}/xml/protocolo | Baixar XML do Protocolo da SEFAZ
 *NfcomApi* | [**cancelar_nfcom**](docs/NfcomApi.md#cancelar_nfcom) | **POST** /nfcom/{id}/cancelamento | Cancelar uma NFCom autorizada
 *NfcomApi* | [**consultar_cancelamento_nfcom**](docs/NfcomApi.md#consultar_cancelamento_nfcom) | **GET** /nfcom/{id}/cancelamento | Consultar o cancelamento da NFCom
+*NfcomApi* | [**consultar_evento_nfcom**](docs/NfcomApi.md#consultar_evento_nfcom) | **GET** /nfcom/eventos/{id} | Consultar evento
 *NfcomApi* | [**consultar_nfcom**](docs/NfcomApi.md#consultar_nfcom) | **GET** /nfcom/{id} | Consultar NFCom
 *NfcomApi* | [**consultar_status_sefaz_nfcom**](docs/NfcomApi.md#consultar_status_sefaz_nfcom) | **GET** /nfcom/sefaz/status | Consulta do Status do Serviço na SEFAZ Autorizadora
+*NfcomApi* | [**criar_evento_nfcom**](docs/NfcomApi.md#criar_evento_nfcom) | **POST** /nfcom/{id}/eventos | Registrar evento da NFCom
 *NfcomApi* | [**emitir_nfcom**](docs/NfcomApi.md#emitir_nfcom) | **POST** /nfcom | Emitir NFCom
+*NfcomApi* | [**listar_eventos_nfcom**](docs/NfcomApi.md#listar_eventos_nfcom) | **GET** /nfcom/eventos | Listar eventos
 *NfcomApi* | [**listar_nfcom**](docs/NfcomApi.md#listar_nfcom) | **GET** /nfcom | Listar NFCom
 *NfeApi* | [**baixar_pdf_cancelamento_nfe**](docs/NfeApi.md#baixar_pdf_cancelamento_nfe) | **GET** /nfe/{id}/cancelamento/pdf | Baixar PDF do cancelamento
 *NfeApi* | [**baixar_pdf_carta_correcao_nfe**](docs/NfeApi.md#baixar_pdf_carta_correcao_nfe) | **GET** /nfe/{id}/carta-correcao/pdf | Baixar PDF da carta de correção
@@ -298,6 +306,7 @@ Classe | Método | Requisição HTTP | Descrição
 *NfeApi* | [**consultar_nfe**](docs/NfeApi.md#consultar_nfe) | **GET** /nfe/{id} | Consultar NF-e
 *NfeApi* | [**consultar_status_sefaz_nfe**](docs/NfeApi.md#consultar_status_sefaz_nfe) | **GET** /nfe/sefaz/status | Consulta do Status do Serviço na SEFAZ Autorizadora
 *NfeApi* | [**criar_carta_correcao_nfe**](docs/NfeApi.md#criar_carta_correcao_nfe) | **POST** /nfe/{id}/carta-correcao | Solicitar correção da NF-e
+*NfeApi* | [**criar_evento_nfe**](docs/NfeApi.md#criar_evento_nfe) | **POST** /nfe/{id}/eventos | Registrar evento da NF-e
 *NfeApi* | [**emitir_lote_nfe**](docs/NfeApi.md#emitir_lote_nfe) | **POST** /nfe/lotes | Emitir lote de NF-e
 *NfeApi* | [**emitir_nfe**](docs/NfeApi.md#emitir_nfe) | **POST** /nfe | Emitir NF-e
 *NfeApi* | [**enviar_email_nfe**](docs/NfeApi.md#enviar_email_nfe) | **POST** /nfe/{id}/email | Enviar e-mail
@@ -319,9 +328,11 @@ Classe | Método | Requisição HTTP | Descrição
 *NfseApi* | [**emitir_lote_nfse_dps**](docs/NfseApi.md#emitir_lote_nfse_dps) | **POST** /nfse/dps/lotes | Emitir lote de NFS-e
 *NfseApi* | [**emitir_nfse_dps**](docs/NfseApi.md#emitir_nfse_dps) | **POST** /nfse/dps | Emitir NFS-e
 *NfseApi* | [**enviar_email_nfse**](docs/NfseApi.md#enviar_email_nfse) | **POST** /nfse/{id}/email | Enviar e-mail
+*NfseApi* | [**listar_eventos_nfse**](docs/NfseApi.md#listar_eventos_nfse) | **GET** /nfse/{id}/eventos | Listar eventos da NFS-e
 *NfseApi* | [**listar_lotes_nfse**](docs/NfseApi.md#listar_lotes_nfse) | **GET** /nfse/lotes | Listar lotes de NFS-e
 *NfseApi* | [**listar_nfse**](docs/NfseApi.md#listar_nfse) | **GET** /nfse | Listar NFS-e
 *NfseApi* | [**sincronizar_nfse**](docs/NfseApi.md#sincronizar_nfse) | **POST** /nfse/{id}/sincronizar | Sincroniza dados na NFS-e a partir da Prefeitura
+*NfseApi* | [**solicitar_analise_fiscal_cancelamento_nfse**](docs/NfseApi.md#solicitar_analise_fiscal_cancelamento_nfse) | **POST** /nfse/{id}/cancelamento/analise-fiscal | Solicitar análise fiscal para cancelamento da NFS-e
 
 
 ## Documentação dos modelos
@@ -357,12 +368,21 @@ Classe | Método | Requisição HTTP | Descrição
  - [ContaExtratoCredito](docs/ContaExtratoCredito.md)
  - [ContaExtratoCreditoListagem](docs/ContaExtratoCreditoListagem.md)
  - [CteCartaCorrecao](docs/CteCartaCorrecao.md)
+ - [CteEventoCancelamento](docs/CteEventoCancelamento.md)
+ - [CteEventoComprovanteEntrega](docs/CteEventoComprovanteEntrega.md)
+ - [CteEventoInsucessoEntrega](docs/CteEventoInsucessoEntrega.md)
+ - [CteEventoRegistroMultimodal](docs/CteEventoRegistroMultimodal.md)
  - [CteInfCorrecao](docs/CteInfCorrecao.md)
  - [CteOsCartaCorrecao](docs/CteOsCartaCorrecao.md)
+ - [CteOsEventoGtv](docs/CteOsEventoGtv.md)
+ - [CteOsEventoGtvDocumento](docs/CteOsEventoGtvDocumento.md)
+ - [CteOsEventoGtvEspecie](docs/CteOsEventoGtvEspecie.md)
+ - [CteOsEventoGtvParticipante](docs/CteOsEventoGtvParticipante.md)
  - [CteOsInfCorrecao](docs/CteOsInfCorrecao.md)
  - [CteOsPedidoCancelamento](docs/CteOsPedidoCancelamento.md)
  - [CteOsPedidoCartaCorrecao](docs/CteOsPedidoCartaCorrecao.md)
  - [CteOsPedidoEmissao](docs/CteOsPedidoEmissao.md)
+ - [CteOsPedidoEvento](docs/CteOsPedidoEvento.md)
  - [CteOsSefazALCZFMCBSOS](docs/CteOsSefazALCZFMCBSOS.md)
  - [CteOsSefazAutXMLOS](docs/CteOsSefazAutXMLOS.md)
  - [CteOsSefazCIBSOS](docs/CteOsSefazCIBSOS.md)
@@ -379,8 +399,12 @@ Classe | Método | Requisição HTTP | Descrição
  - [CteOsSefazEstornoCredOS](docs/CteOsSefazEstornoCredOS.md)
  - [CteOsSefazFatOS](docs/CteOsSefazFatOS.md)
  - [CteOsSefazGCBSOS](docs/CteOsSefazGCBSOS.md)
+ - [CteOsSefazGCBSSNOS](docs/CteOsSefazGCBSSNOS.md)
  - [CteOsSefazGIBSMunOS](docs/CteOsSefazGIBSMunOS.md)
+ - [CteOsSefazGIBSSNOS](docs/CteOsSefazGIBSSNOS.md)
  - [CteOsSefazGIBSUFOS](docs/CteOsSefazGIBSUFOS.md)
+ - [CteOsSefazGICMSPrevistoPagtoAntecipOS](docs/CteOsSefazGICMSPrevistoPagtoAntecipOS.md)
+ - [CteOsSefazGMultaJurosOS](docs/CteOsSefazGMultaJurosOS.md)
  - [CteOsSefazGPagAntecipadoOS](docs/CteOsSefazGPagAntecipadoOS.md)
  - [CteOsSefazICMS00OS](docs/CteOsSefazICMS00OS.md)
  - [CteOsSefazICMS20OS](docs/CteOsSefazICMS20OS.md)
@@ -419,11 +443,13 @@ Classe | Método | Requisição HTTP | Descrição
  - [CteOsSefazTribCTeOS](docs/CteOsSefazTribCTeOS.md)
  - [CteOsSefazTribCompraGovOS](docs/CteOsSefazTribCompraGovOS.md)
  - [CteOsSefazTribRegularOS](docs/CteOsSefazTribRegularOS.md)
+ - [CteOsSefazTribSNOS](docs/CteOsSefazTribSNOS.md)
  - [CteOsSefazVPrestOS](docs/CteOsSefazVPrestOS.md)
  - [CteOsSefazVeicOS](docs/CteOsSefazVeicOS.md)
  - [CtePedidoCancelamento](docs/CtePedidoCancelamento.md)
  - [CtePedidoCartaCorrecao](docs/CtePedidoCartaCorrecao.md)
  - [CtePedidoEmissao](docs/CtePedidoEmissao.md)
+ - [CtePedidoEvento](docs/CtePedidoEvento.md)
  - [CteSefazALCZFMCBS](docs/CteSefazALCZFMCBS.md)
  - [CteSefazAereo](docs/CteSefazAereo.md)
  - [CteSefazAquav](docs/CteSefazAquav.md)
@@ -460,8 +486,12 @@ Classe | Método | Requisição HTTP | Descrição
  - [CteSefazFerrov](docs/CteSefazFerrov.md)
  - [CteSefazFluxo](docs/CteSefazFluxo.md)
  - [CteSefazGCBS](docs/CteSefazGCBS.md)
+ - [CteSefazGCBSSN](docs/CteSefazGCBSSN.md)
  - [CteSefazGIBSMun](docs/CteSefazGIBSMun.md)
+ - [CteSefazGIBSSN](docs/CteSefazGIBSSN.md)
  - [CteSefazGIBSUF](docs/CteSefazGIBSUF.md)
+ - [CteSefazGICMSPrevistoPagtoAntecip](docs/CteSefazGICMSPrevistoPagtoAntecip.md)
+ - [CteSefazGMultaJuros](docs/CteSefazGMultaJuros.md)
  - [CteSefazGPagAntecipado](docs/CteSefazGPagAntecipado.md)
  - [CteSefazICMS00](docs/CteSefazICMS00.md)
  - [CteSefazICMS20](docs/CteSefazICMS20.md)
@@ -525,6 +555,7 @@ Classe | Método | Requisição HTTP | Descrição
  - [CteSefazTribCTe](docs/CteSefazTribCTe.md)
  - [CteSefazTribCompraGov](docs/CteSefazTribCompraGov.md)
  - [CteSefazTribRegular](docs/CteSefazTribRegular.md)
+ - [CteSefazTribSN](docs/CteSefazTribSN.md)
  - [CteSefazUnidCarga](docs/CteSefazUnidCarga.md)
  - [CteSefazUnidadeTransp](docs/CteSefazUnidadeTransp.md)
  - [CteSefazVPrest](docs/CteSefazVPrest.md)
@@ -556,10 +587,21 @@ Classe | Método | Requisição HTTP | Descrição
  - [CteSimpSefazFerroEnvSimp](docs/CteSimpSefazFerroEnvSimp.md)
  - [CteSimpSefazFerrovSimp](docs/CteSimpSefazFerrovSimp.md)
  - [CteSimpSefazFluxoSimp](docs/CteSimpSefazFluxoSimp.md)
+ - [CteSimpSefazGCBSSNSimp](docs/CteSimpSefazGCBSSNSimp.md)
  - [CteSimpSefazGCBSSimp](docs/CteSimpSefazGCBSSimp.md)
+ - [CteSimpSefazGEstornoCredSimp](docs/CteSimpSefazGEstornoCredSimp.md)
+ - [CteSimpSefazGIBSGIBSMunSimp](docs/CteSimpSefazGIBSGIBSMunSimp.md)
+ - [CteSimpSefazGIBSGIBSUFSimp](docs/CteSimpSefazGIBSGIBSUFSimp.md)
  - [CteSimpSefazGIBSMunSimp](docs/CteSimpSefazGIBSMunSimp.md)
+ - [CteSimpSefazGIBSSNSimp](docs/CteSimpSefazGIBSSNSimp.md)
+ - [CteSimpSefazGIBSSimp](docs/CteSimpSefazGIBSSimp.md)
  - [CteSimpSefazGIBSUFSimp](docs/CteSimpSefazGIBSUFSimp.md)
+ - [CteSimpSefazGICMSPrevistoPagtoAntecipSimp](docs/CteSimpSefazGICMSPrevistoPagtoAntecipSimp.md)
+ - [CteSimpSefazGMultaJurosSimp](docs/CteSimpSefazGMultaJurosSimp.md)
  - [CteSimpSefazGPagAntecipadoSimp](docs/CteSimpSefazGPagAntecipadoSimp.md)
+ - [CteSimpSefazGTribSNSimp](docs/CteSimpSefazGTribSNSimp.md)
+ - [CteSimpSefazIBSCBSTotGCBSSimp](docs/CteSimpSefazIBSCBSTotGCBSSimp.md)
+ - [CteSimpSefazIBSCBSTotSimp](docs/CteSimpSefazIBSCBSTotSimp.md)
  - [CteSimpSefazICMS00Simp](docs/CteSimpSefazICMS00Simp.md)
  - [CteSimpSefazICMS20Simp](docs/CteSimpSefazICMS20Simp.md)
  - [CteSimpSefazICMS45Simp](docs/CteSimpSefazICMS45Simp.md)
@@ -609,6 +651,7 @@ Classe | Método | Requisição HTTP | Descrição
  - [CteSimpSefazTribCTeSimp](docs/CteSimpSefazTribCTeSimp.md)
  - [CteSimpSefazTribCompraGovSimp](docs/CteSimpSefazTribCompraGovSimp.md)
  - [CteSimpSefazTribRegularSimp](docs/CteSimpSefazTribRegularSimp.md)
+ - [CteSimpSefazTribSNSimp](docs/CteSimpSefazTribSNSimp.md)
  - [CteSimpSefazUnidCargaSimp](docs/CteSimpSefazUnidCargaSimp.md)
  - [CteSimpSefazUnidadeTranspSimp](docs/CteSimpSefazUnidadeTranspSimp.md)
  - [DPS](docs/DPS.md)
@@ -637,6 +680,7 @@ Classe | Método | Requisição HTTP | Descrição
  - [DceSefazTransp](docs/DceSefazTransp.md)
  - [DceSefazTransportadora](docs/DceSefazTransportadora.md)
  - [Dfe](docs/Dfe.md)
+ - [DfeAlerta](docs/DfeAlerta.md)
  - [DfeAutorEvento](docs/DfeAutorEvento.md)
  - [DfeAutorizacao](docs/DfeAutorizacao.md)
  - [DfeCancelamento](docs/DfeCancelamento.md)
@@ -724,6 +768,8 @@ Classe | Método | Requisição HTTP | Descrição
  - [ManifestacaoNfeListagem](docs/ManifestacaoNfeListagem.md)
  - [MdfeDocumentoVinculado](docs/MdfeDocumentoVinculado.md)
  - [MdfeEncerramento](docs/MdfeEncerramento.md)
+ - [MdfeEventoAlteracaoPagamento](docs/MdfeEventoAlteracaoPagamento.md)
+ - [MdfeEventoPagamentoOperacao](docs/MdfeEventoPagamentoOperacao.md)
  - [MdfeInclusaoCondutor](docs/MdfeInclusaoCondutor.md)
  - [MdfeInclusaoDfe](docs/MdfeInclusaoDfe.md)
  - [MdfeNaoEncerrado](docs/MdfeNaoEncerrado.md)
@@ -732,6 +778,7 @@ Classe | Método | Requisição HTTP | Descrição
  - [MdfePedidoEmissao](docs/MdfePedidoEmissao.md)
  - [MdfePedidoEmissaoLote](docs/MdfePedidoEmissaoLote.md)
  - [MdfePedidoEncerramento](docs/MdfePedidoEncerramento.md)
+ - [MdfePedidoEvento](docs/MdfePedidoEvento.md)
  - [MdfePedidoInclusaoCondutor](docs/MdfePedidoInclusaoCondutor.md)
  - [MdfePedidoInclusaoDfe](docs/MdfePedidoInclusaoDfe.md)
  - [MdfeSefazAereo](docs/MdfeSefazAereo.md)
@@ -797,8 +844,11 @@ Classe | Método | Requisição HTTP | Descrição
  - [MdfeSefazVeicReboqueProp](docs/MdfeSefazVeicReboqueProp.md)
  - [MdfeSefazVeicTracao](docs/MdfeSefazVeicTracao.md)
  - [NfcePedidoCancelamento](docs/NfcePedidoCancelamento.md)
+ - [NfcomEventoCancelamento](docs/NfcomEventoCancelamento.md)
+ - [NfcomEventoVinculacaoPagamento](docs/NfcomEventoVinculacaoPagamento.md)
  - [NfcomPedidoCancelamento](docs/NfcomPedidoCancelamento.md)
  - [NfcomPedidoEmissao](docs/NfcomPedidoEmissao.md)
+ - [NfcomPedidoEvento](docs/NfcomPedidoEvento.md)
  - [NfcomSefazALCZFMCBS](docs/NfcomSefazALCZFMCBS.md)
  - [NfcomSefazAssinante](docs/NfcomSefazAssinante.md)
  - [NfcomSefazAutXML](docs/NfcomSefazAutXML.md)
@@ -816,6 +866,7 @@ Classe | Método | Requisição HTTP | Descrição
  - [NfcomSefazFUNTTEL](docs/NfcomSefazFUNTTEL.md)
  - [NfcomSefazFUST](docs/NfcomSefazFUST.md)
  - [NfcomSefazGCBS](docs/NfcomSefazGCBS.md)
+ - [NfcomSefazGCBSSN](docs/NfcomSefazGCBSSN.md)
  - [NfcomSefazGCofat](docs/NfcomSefazGCofat.md)
  - [NfcomSefazGCofatGNF](docs/NfcomSefazGCofatGNF.md)
  - [NfcomSefazGEstornoCred](docs/NfcomSefazGEstornoCred.md)
@@ -823,10 +874,13 @@ Classe | Método | Requisição HTTP | Descrição
  - [NfcomSefazGFatCentral](docs/NfcomSefazGFatCentral.md)
  - [NfcomSefazGFidelidade](docs/NfcomSefazGFidelidade.md)
  - [NfcomSefazGIBS](docs/NfcomSefazGIBS.md)
+ - [NfcomSefazGIBSCBS](docs/NfcomSefazGIBSCBS.md)
  - [NfcomSefazGIBSGIBSMun](docs/NfcomSefazGIBSGIBSMun.md)
  - [NfcomSefazGIBSGIBSUF](docs/NfcomSefazGIBSGIBSUF.md)
  - [NfcomSefazGIBSMun](docs/NfcomSefazGIBSMun.md)
+ - [NfcomSefazGIBSSN](docs/NfcomSefazGIBSSN.md)
  - [NfcomSefazGIBSUF](docs/NfcomSefazGIBSUF.md)
+ - [NfcomSefazGICMSPrevistoPagtoAntecip](docs/NfcomSefazGICMSPrevistoPagtoAntecip.md)
  - [NfcomSefazGNF](docs/NfcomSefazGNF.md)
  - [NfcomSefazGPIX](docs/NfcomSefazGPIX.md)
  - [NfcomSefazGPagAntecipado](docs/NfcomSefazGPagAntecipado.md)
@@ -834,6 +888,7 @@ Classe | Método | Requisição HTTP | Descrição
  - [NfcomSefazGProcRef](docs/NfcomSefazGProcRef.md)
  - [NfcomSefazGRessarc](docs/NfcomSefazGRessarc.md)
  - [NfcomSefazGSub](docs/NfcomSefazGSub.md)
+ - [NfcomSefazGTribSN](docs/NfcomSefazGTribSN.md)
  - [NfcomSefazIBSCBSTot](docs/NfcomSefazIBSCBSTot.md)
  - [NfcomSefazIBSCBSTotGCBS](docs/NfcomSefazIBSCBSTotGCBS.md)
  - [NfcomSefazICMS00](docs/NfcomSefazICMS00.md)
@@ -859,11 +914,25 @@ Classe | Método | Requisição HTTP | Descrição
  - [NfcomSefazTribCompraGov](docs/NfcomSefazTribCompraGov.md)
  - [NfcomSefazTribNFCom](docs/NfcomSefazTribNFCom.md)
  - [NfcomSefazTribRegular](docs/NfcomSefazTribRegular.md)
+ - [NfcomSefazTribSN](docs/NfcomSefazTribSN.md)
  - [NfcomSefazVRetTribTot](docs/NfcomSefazVRetTribTot.md)
+ - [NfeEventoAtorInteressado](docs/NfeEventoAtorInteressado.md)
+ - [NfeEventoCancelamento](docs/NfeEventoCancelamento.md)
+ - [NfeEventoComprovanteEntrega](docs/NfeEventoComprovanteEntrega.md)
+ - [NfeEventoConciliacao](docs/NfeEventoConciliacao.md)
+ - [NfeEventoConciliacaoPagamento](docs/NfeEventoConciliacaoPagamento.md)
+ - [NfeEventoInsucessoEntrega](docs/NfeEventoInsucessoEntrega.md)
+ - [NfeEventoItem](docs/NfeEventoItem.md)
+ - [NfeEventoItens](docs/NfeEventoItens.md)
+ - [NfeEventoPrevisaoEntrega](docs/NfeEventoPrevisaoEntrega.md)
+ - [NfeEventoProrrogacao](docs/NfeEventoProrrogacao.md)
+ - [NfeEventoProrrogacaoItem](docs/NfeEventoProrrogacaoItem.md)
+ - [NfeEventoVinculacaoPagamento](docs/NfeEventoVinculacaoPagamento.md)
  - [NfePedidoCancelamento](docs/NfePedidoCancelamento.md)
  - [NfePedidoCartaCorrecao](docs/NfePedidoCartaCorrecao.md)
  - [NfePedidoEmissao](docs/NfePedidoEmissao.md)
  - [NfePedidoEmissaoLote](docs/NfePedidoEmissaoLote.md)
+ - [NfePedidoEvento](docs/NfePedidoEvento.md)
  - [NfeSefazALCZFMCBSNFe](docs/NfeSefazALCZFMCBSNFe.md)
  - [NfeSefazAdi](docs/NfeSefazAdi.md)
  - [NfeSefazAgropecuario](docs/NfeSefazAgropecuario.md)
@@ -919,6 +988,7 @@ Classe | Método | Requisição HTTP | Descrição
  - [NfeSefazGCBSMonoAdValoremGMonoRet](docs/NfeSefazGCBSMonoAdValoremGMonoRet.md)
  - [NfeSefazGCBSMonoAdValoremGMonoReten](docs/NfeSefazGCBSMonoAdValoremGMonoReten.md)
  - [NfeSefazGCBSMonoAdValoremGpBioDiferenca](docs/NfeSefazGCBSMonoAdValoremGpBioDiferenca.md)
+ - [NfeSefazGCBSSN](docs/NfeSefazGCBSSN.md)
  - [NfeSefazGCred](docs/NfeSefazGCred.md)
  - [NfeSefazGEstornoCred](docs/NfeSefazGEstornoCred.md)
  - [NfeSefazGIBS](docs/NfeSefazGIBS.md)
@@ -931,12 +1001,15 @@ Classe | Método | Requisição HTTP | Descrição
  - [NfeSefazGIBSMonoAdValoremGMonoReten](docs/NfeSefazGIBSMonoAdValoremGMonoReten.md)
  - [NfeSefazGIBSMonoAdValoremGpBioDiferenca](docs/NfeSefazGIBSMonoAdValoremGpBioDiferenca.md)
  - [NfeSefazGIBSMun](docs/NfeSefazGIBSMun.md)
+ - [NfeSefazGIBSSN](docs/NfeSefazGIBSSN.md)
  - [NfeSefazGIBSUF](docs/NfeSefazGIBSUF.md)
  - [NfeSefazGMono](docs/NfeSefazGMono.md)
  - [NfeSefazGMonoPadrao](docs/NfeSefazGMonoPadrao.md)
  - [NfeSefazGMonoRet](docs/NfeSefazGMonoRet.md)
  - [NfeSefazGMonoReten](docs/NfeSefazGMonoReten.md)
  - [NfeSefazGPagAntecipado](docs/NfeSefazGPagAntecipado.md)
+ - [NfeSefazGPgto](docs/NfeSefazGPgto.md)
+ - [NfeSefazGTribSN](docs/NfeSefazGTribSN.md)
  - [NfeSefazGpBioDiferenca](docs/NfeSefazGpBioDiferenca.md)
  - [NfeSefazGuiaTransito](docs/NfeSefazGuiaTransito.md)
  - [NfeSefazIBSCBSMonoTot](docs/NfeSefazIBSCBSMonoTot.md)
@@ -956,6 +1029,7 @@ Classe | Método | Requisição HTTP | Descrição
  - [NfeSefazICMS70](docs/NfeSefazICMS70.md)
  - [NfeSefazICMS90](docs/NfeSefazICMS90.md)
  - [NfeSefazICMSPart](docs/NfeSefazICMSPart.md)
+ - [NfeSefazICMSPrevistoPagtoAntecip](docs/NfeSefazICMSPrevistoPagtoAntecip.md)
  - [NfeSefazICMSSN101](docs/NfeSefazICMSSN101.md)
  - [NfeSefazICMSSN102](docs/NfeSefazICMSSN102.md)
  - [NfeSefazICMSSN201](docs/NfeSefazICMSSN201.md)
@@ -1005,6 +1079,7 @@ Classe | Método | Requisição HTTP | Descrição
  - [NfeSefazPISQtde](docs/NfeSefazPISQtde.md)
  - [NfeSefazPISST](docs/NfeSefazPISST.md)
  - [NfeSefazPag](docs/NfeSefazPag.md)
+ - [NfeSefazPgtoVinc](docs/NfeSefazPgtoVinc.md)
  - [NfeSefazProcRef](docs/NfeSefazProcRef.md)
  - [NfeSefazProd](docs/NfeSefazProd.md)
  - [NfeSefazRSAKeyValueType](docs/NfeSefazRSAKeyValueType.md)
@@ -1022,21 +1097,30 @@ Classe | Método | Requisição HTTP | Descrição
  - [NfeSefazTribCompraGov](docs/NfeSefazTribCompraGov.md)
  - [NfeSefazTribNFe](docs/NfeSefazTribNFe.md)
  - [NfeSefazTribRegular](docs/NfeSefazTribRegular.md)
+ - [NfeSefazTribSN](docs/NfeSefazTribSN.md)
  - [NfeSefazVeicProd](docs/NfeSefazVeicProd.md)
  - [NfeSefazVeiculo](docs/NfeSefazVeiculo.md)
  - [NfeSefazVol](docs/NfeSefazVol.md)
  - [Nfse](docs/Nfse.md)
+ - [NfseAnaliseFiscal](docs/NfseAnaliseFiscal.md)
  - [NfseCancelamento](docs/NfseCancelamento.md)
  - [NfseCidadeMetadados](docs/NfseCidadeMetadados.md)
  - [NfseCidadesAtendidas](docs/NfseCidadesAtendidas.md)
  - [NfseDpsPedidoEmissao](docs/NfseDpsPedidoEmissao.md)
+ - [NfseEvento](docs/NfseEvento.md)
+ - [NfseEventoListagem](docs/NfseEventoListagem.md)
  - [NfseListagem](docs/NfseListagem.md)
  - [NfseLoteDpsPedidoEmissao](docs/NfseLoteDpsPedidoEmissao.md)
  - [NfseMensagemRetorno](docs/NfseMensagemRetorno.md)
+ - [NfsePedidoAnaliseFiscal](docs/NfsePedidoAnaliseFiscal.md)
  - [NfsePedidoCancelamento](docs/NfsePedidoCancelamento.md)
  - [NfsePedidoSincronizacao](docs/NfsePedidoSincronizacao.md)
  - [NfseSincronizacao](docs/NfseSincronizacao.md)
+ - [RTCCobrancaCondominio](docs/RTCCobrancaCondominio.md)
+ - [RTCDescontoCondominio](docs/RTCDescontoCondominio.md)
+ - [RTCDetCobrancaCondominio](docs/RTCDetCobrancaCondominio.md)
  - [RTCInfoBensMoveis](docs/RTCInfoBensMoveis.md)
+ - [RTCInfoCondominios](docs/RTCInfoCondominios.md)
  - [RTCInfoDest](docs/RTCInfoDest.md)
  - [RTCInfoIBSCBS](docs/RTCInfoIBSCBS.md)
  - [RTCInfoImovel](docs/RTCInfoImovel.md)

@@ -17,9 +17,11 @@ Método | Endpoint | Descrição
 [**emitir_lote_nfse_dps**](NfseApi.md#emitir_lote_nfse_dps) | **POST** /nfse/dps/lotes | Emitir lote de NFS-e
 [**emitir_nfse_dps**](NfseApi.md#emitir_nfse_dps) | **POST** /nfse/dps | Emitir NFS-e
 [**enviar_email_nfse**](NfseApi.md#enviar_email_nfse) | **POST** /nfse/{id}/email | Enviar e-mail
+[**listar_eventos_nfse**](NfseApi.md#listar_eventos_nfse) | **GET** /nfse/{id}/eventos | Listar eventos da NFS-e
 [**listar_lotes_nfse**](NfseApi.md#listar_lotes_nfse) | **GET** /nfse/lotes | Listar lotes de NFS-e
 [**listar_nfse**](NfseApi.md#listar_nfse) | **GET** /nfse | Listar NFS-e
 [**sincronizar_nfse**](NfseApi.md#sincronizar_nfse) | **POST** /nfse/{id}/sincronizar | Sincroniza dados na NFS-e a partir da Prefeitura
+[**solicitar_analise_fiscal_cancelamento_nfse**](NfseApi.md#solicitar_analise_fiscal_cancelamento_nfse) | **POST** /nfse/{id}/cancelamento/analise-fiscal | Solicitar análise fiscal para cancelamento da NFS-e
 
 
 # **baixar_pdf_nfse**
@@ -975,6 +977,79 @@ Nome | Tipo | Descrição  | Comentários
 
 [[Voltar ao topo]](#) [[Voltar à listagem da API]](../README.md#documentation-for-api-endpoints) [[Voltar à lista de DTOs]](../README.md#documentation-for-models) [[Voltar ao README]](../README.md)
 
+# **listar_eventos_nfse**
+> NfseEventoListagem listar_eventos_nfse(id)
+
+Listar eventos da NFS-e
+
+Consulta, no Sistema Nacional NFS-e, todos os eventos registrados para a  nota: os do emitente (como o cancelamento e a solicitação de análise  fiscal) e os de terceiros e do Fisco (substituição, deferimento ou  indeferimento da análise fiscal, manifestações, cancelamento ou bloqueio  por ofício).    Disponível apenas para a NFS-e Nacional (provedor `nacional`).    A consulta não altera a situação da nota na API; para isso, use a  [sincronização](#tag/Nfse/operation/SincronizarNfse).    **Informações adicionais**:  - Consumo: 1 unidade por requisição enviada ao Sistema Nacional NFS-e.
+
+### Exemplo
+
+* Autenticação OAuth (oauth2):
+```python
+from __future__ import print_function
+import time
+import acbrapi_sdk
+from acbrapi_sdk.rest import ApiException
+from pprint import pprint
+# Definir o host e opcional; o padrao e https://prod.acbr.api.br
+# Veja configuration.py para a lista de parametros de configuracao suportados.
+configuration = acbrapi_sdk.Configuration(
+    host = "https://prod.acbr.api.br"
+)
+
+# O cliente deve configurar os parametros de autenticacao e autorizacao
+# de acordo com a politica de seguranca do servidor da API.
+# Abaixo ha exemplos para cada metodo de autenticacao; use o que
+# atende ao seu caso de uso.
+
+# Configura o token de acesso OAuth2 para autorizacao: oauth2
+configuration = acbrapi_sdk.Configuration(
+    host = "https://prod.acbr.api.br"
+)
+configuration.access_token = 'YOUR_ACCESS_TOKEN'
+
+# Abre um contexto com uma instancia do cliente da API
+with acbrapi_sdk.ApiClient(configuration) as api_client:
+    # Cria uma instancia da classe da API
+    api_instance = acbrapi_sdk.NfseApi(api_client)
+    id = 'id_example' # str | ID único da NFS-e gerado pela API.
+
+    try:
+        # Listar eventos da NFS-e
+        api_response = api_instance.listar_eventos_nfse(id)
+        pprint(api_response)
+    except ApiException as e:
+        print("Excecao ao chamar NfseApi->listar_eventos_nfse: %s\n" % e)
+```
+
+### Parâmetros
+
+Nome | Tipo | Descrição  | Comentários
+------------- | ------------- | ------------- | -------------
+ **id** | **str**| ID único da NFS-e gerado pela API. | 
+
+### Tipo do retorno
+
+[**NfseEventoListagem**](NfseEventoListagem.md)
+
+### Autorização
+
+[oauth2](../README.md#oauth2)
+
+### Headers HTTP da requisição
+
+ - **Content-Type**: Não definido
+ - **Accept**: application/json
+
+### Respostas HTTP
+| Código | Descrição | Headers da resposta |
+|-------------|-------------|------------------|
+**200** | Successful response |  -  |
+
+[[Voltar ao topo]](#) [[Voltar à listagem da API]](../README.md#documentation-for-api-endpoints) [[Voltar à lista de DTOs]](../README.md#documentation-for-models) [[Voltar ao README]](../README.md)
+
 # **listar_lotes_nfse**
 > RpsLoteListagem listar_lotes_nfse(cpf_cnpj, ambiente, top=top, skip=skip, inlinecount=inlinecount, referencia=referencia)
 
@@ -1203,6 +1278,81 @@ Nome | Tipo | Descrição  | Comentários
 ### Tipo do retorno
 
 [**NfseSincronizacao**](NfseSincronizacao.md)
+
+### Autorização
+
+[oauth2](../README.md#oauth2)
+
+### Headers HTTP da requisição
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### Respostas HTTP
+| Código | Descrição | Headers da resposta |
+|-------------|-------------|------------------|
+**200** | Successful response |  -  |
+
+[[Voltar ao topo]](#) [[Voltar à listagem da API]](../README.md#documentation-for-api-endpoints) [[Voltar à lista de DTOs]](../README.md#documentation-for-models) [[Voltar ao README]](../README.md)
+
+# **solicitar_analise_fiscal_cancelamento_nfse**
+> NfseAnaliseFiscal solicitar_analise_fiscal_cancelamento_nfse(id, body=body)
+
+Solicitar análise fiscal para cancelamento da NFS-e
+
+Registra o evento `101103` (Solicitação de Análise Fiscal para Cancelamento  de NFS-e) no Sistema Nacional NFS-e. É o caminho para cancelar uma nota  autorizada quando o prazo de cancelamento pelo emitente já expirou: o  pedido é analisado pelo município.    Disponível apenas para a NFS-e Nacional (provedor `nacional`).    Com o evento registrado, a solicitação fica `em_analise` e a nota continua  `autorizada`. O resultado chega como um novo evento da nota, visível em  [listar eventos](#tag/Nfse/operation/ListarEventosNfse):  * `105104` - Cancelamento deferido por análise fiscal: a nota passa a    `cancelada` na próxima [sincronização](#tag/Nfse/operation/SincronizarNfse);  * `105105` - Cancelamento indeferido por análise fiscal: a nota continua    `autorizada`.    **Informações adicionais**:  - Consumo: 1 unidade por requisição enviada ao Sistema Nacional NFS-e.
+
+### Exemplo
+
+* Autenticação OAuth (oauth2):
+```python
+from __future__ import print_function
+import time
+import acbrapi_sdk
+from acbrapi_sdk.rest import ApiException
+from pprint import pprint
+# Definir o host e opcional; o padrao e https://prod.acbr.api.br
+# Veja configuration.py para a lista de parametros de configuracao suportados.
+configuration = acbrapi_sdk.Configuration(
+    host = "https://prod.acbr.api.br"
+)
+
+# O cliente deve configurar os parametros de autenticacao e autorizacao
+# de acordo com a politica de seguranca do servidor da API.
+# Abaixo ha exemplos para cada metodo de autenticacao; use o que
+# atende ao seu caso de uso.
+
+# Configura o token de acesso OAuth2 para autorizacao: oauth2
+configuration = acbrapi_sdk.Configuration(
+    host = "https://prod.acbr.api.br"
+)
+configuration.access_token = 'YOUR_ACCESS_TOKEN'
+
+# Abre um contexto com uma instancia do cliente da API
+with acbrapi_sdk.ApiClient(configuration) as api_client:
+    # Cria uma instancia da classe da API
+    api_instance = acbrapi_sdk.NfseApi(api_client)
+    id = 'id_example' # str | ID único da NFS-e gerado pela API.
+body = acbrapi_sdk.NfsePedidoAnaliseFiscal() # NfsePedidoAnaliseFiscal |  (opcional)
+
+    try:
+        # Solicitar análise fiscal para cancelamento da NFS-e
+        api_response = api_instance.solicitar_analise_fiscal_cancelamento_nfse(id, body=body)
+        pprint(api_response)
+    except ApiException as e:
+        print("Excecao ao chamar NfseApi->solicitar_analise_fiscal_cancelamento_nfse: %s\n" % e)
+```
+
+### Parâmetros
+
+Nome | Tipo | Descrição  | Comentários
+------------- | ------------- | ------------- | -------------
+ **id** | **str**| ID único da NFS-e gerado pela API. | 
+ **body** | [**NfsePedidoAnaliseFiscal**](NfsePedidoAnaliseFiscal.md)|  | [opcional] 
+
+### Tipo do retorno
+
+[**NfseAnaliseFiscal**](NfseAnaliseFiscal.md)
 
 ### Autorização
 

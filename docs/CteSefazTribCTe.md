@@ -10,6 +10,7 @@ Nome | Tipo | Descrição | Comentários
 **c_class_trib** | **str** |  | [opcional] 
 **ind_doacao** | **int** |  | [opcional] 
 **g_ibscbs** | [**CteSefazCIBS**](CteSefazCIBS.md) |  | [opcional] 
+**g_trib_sn** | [**CteSefazTribSN**](CteSefazTribSN.md) |  | [opcional] 
 **g_estorno_cred** | [**CteSefazEstornoCred**](CteSefazEstornoCred.md) |  | [opcional] 
 
 [[Voltar à lista de DTOs]](../README.md#documentation-for-models) [[Voltar à listagem da API]](../README.md#documentation-for-api-endpoints) [[Voltar ao README]](../README.md)

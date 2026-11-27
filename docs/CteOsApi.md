@@ -21,6 +21,7 @@ Método | Endpoint | Descrição
 [**consultar_evento_cte_os**](CteOsApi.md#consultar_evento_cte_os) | **GET** /cteos/eventos/{id} | Consultar evento
 [**consultar_status_sefaz_cte_os**](CteOsApi.md#consultar_status_sefaz_cte_os) | **GET** /cteos/sefaz/status | Consulta do Status do Serviço na SEFAZ Autorizadora
 [**criar_carta_correcao_cte_os**](CteOsApi.md#criar_carta_correcao_cte_os) | **POST** /cteos/{id}/carta-correcao | Solicitar correção do CT-e OS
+[**criar_evento_cte_os**](CteOsApi.md#criar_evento_cte_os) | **POST** /cteos/{id}/eventos | Registrar evento do CT-e OS
 [**emitir_cte_os**](CteOsApi.md#emitir_cte_os) | **POST** /cteos | Emitir CT-e OS
 [**listar_cte_os**](CteOsApi.md#listar_cte_os) | **GET** /cteos | Listar CT-e OS
 [**sincronizar_cte_os**](CteOsApi.md#sincronizar_cte_os) | **POST** /cteos/{id}/sincronizar | Sincroniza dados no CT-e OS a partir da SEFAZ
@@ -1244,6 +1245,81 @@ Nome | Tipo | Descrição  | Comentários
 ### Tipo do retorno
 
 [**CteOsCartaCorrecao**](CteOsCartaCorrecao.md)
+
+### Autorização
+
+[oauth2](../README.md#oauth2)
+
+### Headers HTTP da requisição
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### Respostas HTTP
+| Código | Descrição | Headers da resposta |
+|-------------|-------------|------------------|
+**200** | Successful response |  -  |
+
+[[Voltar ao topo]](#) [[Voltar à listagem da API]](../README.md#documentation-for-api-endpoints) [[Voltar à lista de DTOs]](../README.md#documentation-for-models) [[Voltar ao README]](../README.md)
+
+# **criar_evento_cte_os**
+> DfeEvento criar_evento_cte_os(id, body)
+
+Registrar evento do CT-e OS
+
+Registra na SEFAZ um evento do emitente vinculado ao CT-e OS, a partir do código do evento (`tipo_evento`) e do grupo de dados correspondente a ele.    Os campos de controle do evento (`nSeqEvento`, `dhEvento`, órgão, versão e descrição) são preenchidos pela API.    **Eventos disponíveis**:    | Código | Evento | Grupo |  |--------|--------|-------|  | `110170` | Informações da GTV | `gtv` |    Para cancelar o CT-e OS ou emitir a carta de correção, continue usando as rotas `POST /cteos/{id}/cancelamento` e `POST /cteos/{id}/carta-correcao`.    Após o registro, o evento pode ser consultado em `GET /cteos/eventos/{id}`, e seu XML e PDF baixados em `GET /cteos/eventos/{id}/xml` e `GET /cteos/eventos/{id}/pdf`.    **Informações adicionais**:  - Consumo: 1 unidade por requisição.
+
+### Exemplo
+
+* Autenticação OAuth (oauth2):
+```python
+from __future__ import print_function
+import time
+import acbrapi_sdk
+from acbrapi_sdk.rest import ApiException
+from pprint import pprint
+# Definir o host e opcional; o padrao e https://prod.acbr.api.br
+# Veja configuration.py para a lista de parametros de configuracao suportados.
+configuration = acbrapi_sdk.Configuration(
+    host = "https://prod.acbr.api.br"
+)
+
+# O cliente deve configurar os parametros de autenticacao e autorizacao
+# de acordo com a politica de seguranca do servidor da API.
+# Abaixo ha exemplos para cada metodo de autenticacao; use o que
+# atende ao seu caso de uso.
+
+# Configura o token de acesso OAuth2 para autorizacao: oauth2
+configuration = acbrapi_sdk.Configuration(
+    host = "https://prod.acbr.api.br"
+)
+configuration.access_token = 'YOUR_ACCESS_TOKEN'
+
+# Abre um contexto com uma instancia do cliente da API
+with acbrapi_sdk.ApiClient(configuration) as api_client:
+    # Cria uma instancia da classe da API
+    api_instance = acbrapi_sdk.CteOsApi(api_client)
+    id = 'id_example' # str | ID único do CT-e OS gerado pela API.
+body = acbrapi_sdk.CteOsPedidoEvento() # CteOsPedidoEvento | Contém o código e os dados do evento.
+
+    try:
+        # Registrar evento do CT-e OS
+        api_response = api_instance.criar_evento_cte_os(id, body)
+        pprint(api_response)
+    except ApiException as e:
+        print("Excecao ao chamar CteOsApi->criar_evento_cte_os: %s\n" % e)
+```
+
+### Parâmetros
+
+Nome | Tipo | Descrição  | Comentários
+------------- | ------------- | ------------- | -------------
+ **id** | **str**| ID único do CT-e OS gerado pela API. | 
+ **body** | [**CteOsPedidoEvento**](CteOsPedidoEvento.md)| Contém o código e os dados do evento. | 
+
+### Tipo do retorno
+
+[**DfeEvento**](DfeEvento.md)
 
 ### Autorização
 

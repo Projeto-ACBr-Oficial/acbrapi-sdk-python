@@ -12,6 +12,7 @@ Nome | Tipo | Descrição | Comentários
 **icms90** | [**CteOsSefazICMS90OS**](CteOsSefazICMS90OS.md) |  | [opcional] 
 **icms_outra_uf** | [**CteOsSefazICMSOutraUFOS**](CteOsSefazICMSOutraUFOS.md) |  | [opcional] 
 **icmssn** | [**CteOsSefazICMSSNOS**](CteOsSefazICMSSNOS.md) |  | [opcional] 
+**g_icms_previsto_pagto_antecip** | [**CteOsSefazGICMSPrevistoPagtoAntecipOS**](CteOsSefazGICMSPrevistoPagtoAntecipOS.md) |  | [opcional] 
 
 [[Voltar à lista de DTOs]](../README.md#documentation-for-models) [[Voltar à listagem da API]](../README.md#documentation-for-api-endpoints) [[Voltar ao README]](../README.md)
 

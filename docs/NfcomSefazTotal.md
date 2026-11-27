@@ -7,6 +7,7 @@ Dados dos totais da NFCom.
 Nome | Tipo | Descrição | Comentários
 ------------ | ------------- | ------------- | -------------
 **v_prod** | **float** | Valor Total dos produtos e serviços. | 
+**v_prod_liq** | **float** | Valor Total Liquido dos produtos e serviços sem tributos. | [opcional] 
 **icms_tot** | [**NfcomSefazICMSTot**](NfcomSefazICMSTot.md) |  | 
 **v_cofins** | **float** | Valor do COFINS. | 
 **v_pis** | **float** | Valor do PIS. | 
@@ -17,7 +18,7 @@ Nome | Tipo | Descrição | Comentários
 **v_outro** | **float** | Outras Despesas acessórias. | 
 **v_nf** | **float** | Valor Total da NFCom. | 
 **ibscbs_tot** | [**NfcomSefazIBSCBSTot**](NfcomSefazIBSCBSTot.md) |  | [opcional] 
-**v_tot_dfe** | **float** | Valor total do documento fiscal  (vNF + total do IBS + total da CBS). | [opcional] 
+**v_tot_dfe** | **float** | Valor total do documento fiscal  (vNF + IBS + CBS). | [opcional] 
 
 [[Voltar à lista de DTOs]](../README.md#documentation-for-models) [[Voltar à listagem da API]](../README.md#documentation-for-api-endpoints) [[Voltar ao README]](../README.md)
 

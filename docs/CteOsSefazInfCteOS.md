@@ -19,7 +19,7 @@ Nome | Tipo | Descrição | Comentários
 **inf_cte_comp** | [**list[CteOsSefazInfCteCompOS]**](CteOsSefazInfCteCompOS.md) |  | [opcional] 
 **aut_xml** | [**list[CteOsSefazAutXMLOS]**](CteOsSefazAutXMLOS.md) |  | [opcional] 
 **inf_resp_tec** | [**CteOsSefazRespTecOS**](CteOsSefazRespTecOS.md) |  | [opcional] 
-**tp_pag_ant** | **int** | Tipo Pagamento ou Pagamento Antecipado.  Informar:  * 1 - Pagamento Antecipado  * 3 - Fornecimento com pagamento realizado anteriormente  Este campo é opcional e apenas deve ser informado quando pagamento que ocorre antes da prestação do serviço e na DFe de fornecimento associada a esses pagamentos, demais hipóteses de prestação de serviço sem antecipação não devem preencher. | [opcional] 
+**tp_pag_ant** | **int** | &#x60;Deprecated&#x60;    **Propriedade depreciada**.    *Utilize &#x60;ide.tpPagAnt&#x60;*. | [opcional] 
 **g_pag_antecipado** | [**CteOsSefazGPagAntecipadoOS**](CteOsSefazGPagAntecipadoOS.md) |  | [opcional] 
 
 [[Voltar à lista de DTOs]](../README.md#documentation-for-models) [[Voltar à listagem da API]](../README.md#documentation-for-api-endpoints) [[Voltar ao README]](../README.md)

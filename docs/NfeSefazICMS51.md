@@ -1,6 +1,6 @@
 # NfeSefazICMS51
 
-Tributção pelo ICMS 51 - Diferimento. A exigência do preenchimento das informações do ICMS diferido fica à critério de cada UF.
+Tributação pelo ICMS 51 - Diferimento. A exigência do preenchimento das informações do ICMS diferido fica à critério de cada UF.
 
 ## Propriedades
 

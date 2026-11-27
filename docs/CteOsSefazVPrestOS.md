@@ -6,7 +6,8 @@ Valores da Prestação de Serviço.
 
 Nome | Tipo | Descrição | Comentários
 ------------ | ------------- | ------------- | -------------
-**v_t_prest** | **float** | Valor Total da Prestação do Serviço.  Pode conter zeros quando o CT-e for de complemento de ICMS. | 
+**v_t_prest** | **float** | Valor Total da Prestação do Serviço. | 
+**v_t_prest_liq** | **float** | Valor Líquido da Prestação SEM tributos. | [opcional] 
 **v_rec** | **float** | Valor a Receber. | 
 **comp** | [**list[CteOsSefazCompOS]**](CteOsSefazCompOS.md) |  | [opcional] 
 
